@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+
+</head>
+<body>
+
+    <h1>Student Registration Form</h1>
+    <form method="POST">
+    {% csrf_token %}
+
+    <label>Student Name:</label>
+    <input type="text" name="student_name"
+           placeholder="Enter your name" required>
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email"
+           placeholder="Enter your email" required>
+
+    <br><br>
+
+    <label>Course:</label>
+    <select name="course">
+        <option>Python</option>
+        <option>Java</option>
+        <option>AWS DevOps</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+{% if name %}
+    <h2>Registration Successful!</h2>
+
+    <h3>Student Details</h3>
+
+    <p>Name: {{ name }}</p>
+    <p>Email: {{ email }}</p>
+    <p>Course: {{ course }}</p>
+{% endif %}
+
+<h2>Registered Students</h2>
+
+<h2>Registered Students</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Action</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.student_name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.course }}</td>
+        <td>
+            <a href="{% url 'edit_student' student.id %}">
+                Edit
+            </a>
+        </td>
+        <td>
+    <a href="{% url 'delete_student' student.id %}">
+        Delete
+    </a>
+</td>
+
+
+    </tr>
+    {% endfor %}
+</table>
+ok
+
+
+
+    
+</body>
+</html>
+
